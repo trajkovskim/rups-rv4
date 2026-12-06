@@ -101,7 +101,8 @@ button.account:hover {
   white-space: nowrap;
 }
 
-.logout {
+.logout,
+.accountLink {
   margin-left: 0.25rem;
   padding: 0 0 0 0.7rem;
   border: 0;
@@ -113,12 +114,19 @@ button.account:hover {
   font-weight: 650;
 }
 
-.logout:hover {
+.accountLink {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logout:hover,
+.accountLink:hover {
   color: var(--color-primary);
 }
 
 button.account:focus-visible,
-.logout:focus-visible {
+.logout:focus-visible,
+.accountLink:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
@@ -201,6 +209,25 @@ button.account:focus-visible,
   border-top: 1px solid #f1c5a5;
 }
 
+.saveAction {
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-surface);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+span.saveAction {
+  border: 1px solid #b9dcc4;
+  background: #eef8f1;
+  color: #1f6b3a;
+  cursor: default;
+}
+
 .projectFooter {
   position: absolute;
   z-index: 2;
@@ -242,7 +269,6 @@ button.account:focus-visible,
     white-space: nowrap;
   }
 
-  /* Ob štoparici je premalo prostora še za ime načina, gumbi bi prekrili rezultat */
   .activeMode:has(+ .stopwatch) {
     display: none;
   }
@@ -260,4 +286,52 @@ button.account:focus-visible,
   button.account {
     transition: none;
   }
+}
+
+.levelPicker {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.levelLabel {
+  font-weight: 600;
+  margin-right: 4px;
+}
+.levelOption {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.levelOptionActive {
+  background: #1f6fd1;
+  border-color: #1f6fd1;
+  color: #fff;
+}
+.levelDescription {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.countdown {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  min-width: 3.5ch;
+}
+.timeNote {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 0.9rem;
 }

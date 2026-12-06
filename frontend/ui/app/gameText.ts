@@ -1,9 +1,36 @@
 import type { LngLat } from '@/api/types';
 
+// dvojina in množina
+const slovenianPlural = (count: number, one: string, two: string, few: string, many: string) => {
+  const lastTwo = Math.abs(count) % 100;
+
+  if (lastTwo === 1) return one;
+
+  if (lastTwo === 2) return two;
+
+  if (lastTwo === 3 || lastTwo === 4) return few;
+
+  return many;
+};
+
 export const gameText = {
   metadata: {
     title: 'Meridiani | Razišči Evropo',
     description: 'Razišči Evropo z interaktivnimi kvizi na zemljevidu.',
+  },
+  levels: {
+    label: 'Težavnost',
+    names: ['Lahka', 'Srednja', 'Težka'],
+    descriptions: [
+      '',
+      'Odgovor v prvih 8 sekundah prinese +50 % točk.',
+      'Točke dobiš le, če odgovoriš v prvih 8 sekundah.',
+    ],
+    countdownLabel: 'Čas za polne točke',
+    timeUp: ['Brez bonusa', 'Brez bonusa', 'Brez točk'],
+    bonus: (points: number) => `+${points} bonus točk za hiter odgovor`,
+    noBonus: 'Prepočasen odgovor: brez bonusa',
+    tooSlow: 'Prepočasen odgovor: 0 točk',
   },
   modes: {
     capitalCities: {
@@ -15,6 +42,26 @@ export const gameText = {
       name: 'Države in regije',
       description: 'Odkrij države in njihove regije.',
       icon: '🗺️',
+    },
+    lakes: {
+      name: 'Jezera',
+      description: 'Klikni kamorkoli na iskano jezero.',
+      icon: '💧',
+    },
+    islands: {
+      name: 'Otoki',
+      description: 'Klikni kamorkoli na iskani otok.',
+      icon: '🏝️',
+    },
+    rivers: {
+      name: 'Reke',
+      description: 'Klikni čim bližje strugi iskane reke.',
+      icon: '🌊',
+    },
+    landforms: {
+      name: 'Gorovja in nižine',
+      description: 'Poišči gorovja, nižine in polotoke Evrope.',
+      icon: '⛰️',
     },
     guessCountry: {
       name: 'Ugotovi državo',
@@ -66,6 +113,7 @@ export const gameText = {
     checkingAnswerLabel: 'Preverjanje odgovora…',
     submitLabel: 'Oddaj odgovor',
     nextLabel: 'Naslednje vprašanje',
+    hintLabel: 'Namig (−20 % točk)',
   },
   countryGuess: {
     label: (questionNumber: number, totalQuestions: number) => `Država ${questionNumber} od ${totalQuestions}`,
@@ -88,6 +136,12 @@ export const gameText = {
           : `Prepoznal si ${correctAnswers} od ${totalQuestions} držav.`,
       pointsUnit: 'od 1',
     },
+  },
+  saveResult: {
+    saving: 'Shranjujem rezultat…',
+    saved: '✓ Rezultat je shranjen',
+    loginRequired: 'Prijavi se in shrani rezultat',
+    error: 'Shranjevanje ni uspelo, poskusi znova',
   },
   errors: {
     unknown: 'Prišlo je do napake. Poskusi znova.',
@@ -136,6 +190,67 @@ export const gameText = {
     chooseModeDescription: 'Izberi izziv in začni raziskovati Evropo.',
     resume: 'Nadaljuj igro',
     newGame: 'Začni novo igro',
+  },
+  progress: {
+    navLabel: 'Moj napredek',
+    backLabel: '← Nazaj na igro',
+    eyebrow: 'TVOJA POT PO EVROPI',
+    title: 'Moj napredek',
+    greeting: (username: string) => `Živjo, ${username}!`,
+    totalGames: (games: number) => `Skupaj odigranih iger: ${games}`,
+    loading: 'Nalaganje napredka...',
+    loginRequired: 'Za ogled napredka se prijavi na začetnem zaslonu igre!',
+    loginAction: 'Na začetni zaslon',
+    loadError: 'Napredka ni bilo mogoče naložiti.',
+    emptyState: 'Odigraj prvo igro in tu se bo pokazal tvoj napredek.',
+    playAction: 'Začni igrati',
+    bestHeading: 'Najboljši rezultati',
+    historyHeading: 'Zadnje igre',
+    reviewHeading: 'Teme za ponovitev',
+    reviewIntro: 'Tukaj ti gre še slabše. Vprašanje izgine s seznama, ko nanj odgovoriš pravilno.',
+    reviewEmpty: 'Trenutno nimaš tem za ponovitev. Kar tako naprej! 🎉',
+    weakCategoriesLabel: 'Kategorije za vajo',
+    weakCategory: (accuracy: number, answered: number) => `${accuracy} % pravilnih od ${answered} odgovorov`,
+    reviewQuestionsLabel: 'Vprašanja za ponovitev',
+    attempts: (attempts: number, correct: number) =>
+      `${attempts} ${slovenianPlural(attempts, 'poskus', 'poskusa', 'poskusi', 'poskusov')} · pravilno ${correct}×`,
+    statsHeading: 'Uspešnost po kategorijah',
+    statsLegend: { correct: 'pravilni', partial: 'delno pravilni', wrong: 'napačni' },
+    answered: (answered: number) =>
+      `${answered} ${slovenianPlural(answered, 'odgovor', 'odgovora', 'odgovori', 'odgovorov')}`,
+    accuracy: (accuracy: number) => `${accuracy} % pravilnih`,
+    averageDistance: (distanceKm: number) => `povprečno ${Math.round(distanceKm)} km od cilja`,
+
+    // imena kategorij iz baze (question_category)
+    categories: {
+      capitals: { name: 'Glavna mesta', icon: '🏙️' },
+      countries: { name: 'Države in regije', icon: '🗺️' },
+      cities: { name: 'Mesta', icon: '🏘️' },
+      landforms: { name: 'Površje', icon: '⛰️' },
+      seas: { name: 'Morja', icon: '🌊' },
+      islands: { name: 'Otoki', icon: '🏝️' },
+      lakes: { name: 'Jezera', icon: '💧' },
+      rivers: { name: 'Reke', icon: '🏞️' },
+      basins: { name: 'Kotline in nižine', icon: '🌄' },
+      guess_country: { name: 'Ugotovi državo', icon: '⏱️' },
+    } as Record<string, { name: string; icon: string }>,
+    level: (level: number) => `Raven ${level}`,
+    points: (points: number) => `${points} ${slovenianPlural(points, 'točka', 'točki', 'točke', 'točk')}`,
+    countriesFound: (countries: number) =>
+      `${countries} ${slovenianPlural(countries, 'država', 'državi', 'države', 'držav')}`,
+    correct: (correct: number, total: number) => `${correct}/${total} pravilnih`,
+    correctAnswers: (count: number) =>
+      `${count} ${slovenianPlural(count, 'pravilen', 'pravilna', 'pravilni', 'pravilnih')}`,
+    partialAnswers: (count: number) => `${count} delno`,
+    wrongAnswers: (count: number) => `${count} ${slovenianPlural(count, 'napačen', 'napačna', 'napačni', 'napačnih')}`,
+    gamesPlayed: (games: number) => `Odigrano ${games}×`,
+    columns: {
+      date: 'Datum',
+      mode: 'Način',
+      score: 'Rezultat',
+      correct: 'Odgovori',
+      time: 'Čas',
+    },
   },
   auth: {
     eyebrow: 'MERIDIANI',

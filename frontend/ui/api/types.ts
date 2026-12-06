@@ -1,10 +1,4 @@
-import type {
-  Feature,
-  FeatureCollection,
-  GeoJsonProperties,
-  Geometry,
-  Position,
-} from 'geojson';
+import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, Position } from 'geojson';
 
 export interface LngLat {
   lng: number;
@@ -56,6 +50,7 @@ export interface QuestionAnswerFeedback {
   correctness: 'yes' | 'no' | 'partially';
   points: number;
   distanceKm: number;
+  correctShape?: Geometry;
 }
 
 export interface CountryGuessQuestion extends Question {
@@ -98,9 +93,86 @@ export interface CountryGuessResult {
 export enum QuestionType {
   COUNTRIES = 'countries',
   CITIES = 'cities',
+  LAKES = 'lakes',
+  ISLANDS = 'islands',
+  RIVERS = 'rivers',
+  LANDFORMS = 'landforms',
+}
+
+export interface SavedGameResult {
+  id: string;
+  mode: string;
+  level: number;
+  points: number;
+  correctAnswers: number;
+  partialAnswers: number;
+  totalQuestions: number;
+  durationMs: number | null;
+  playedAt: string;
+}
+
+// uspešnost v eni kategoriji vprašanj čez vse igre uporabnika
+export interface CategoryStat {
+  category: string;
+  answered: number;
+  correct: number;
+  partial: number;
+  accuracy: number;
+  averagePoints: number;
+  averageDistanceKm: number | null;
+}
+
+export interface WeakCategory {
+  category: string;
+  answered: number;
+  correct: number;
+  accuracy: number;
+}
+
+export interface ReviewQuestion {
+  questionId: number;
+  category: string;
+  prompt: string;
+  fact: string;
+  attempts: number;
+  correct: number;
+  accuracy: number;
+}
+
+export interface ReviewTopics {
+  categories: WeakCategory[];
+  questions: ReviewQuestion[];
 }
 
 export type GeoJsonPosition = Position;
 export type GeoJsonGeometry = Geometry;
 export type GeoJsonFeature = Feature<Geometry, GeoJsonProperties>;
 export type MapGeoData = FeatureCollection<Geometry, GeoJsonProperties>;
+
+export const COUNTRY_GUESS_MODE = 'guess_country';
+
+export interface MapGame {
+  id: string;
+  mode: string;
+  level: number;
+  timeLimitMs: number;
+  questions: Question[];
+}
+
+export interface MapAnswerFeedback extends QuestionAnswerFeedback {
+  basePoints: number;
+  bonusPoints: number;
+  answerTimeMs: number;
+  withinTimeLimit: boolean;
+  finished: boolean;
+}
+
+// pri igrah na zemljevidu strežnik točke izračuna sam iz klikov, pri Ugotovi državo pa iz stanja igre
+export type SaveGameResult = {
+  mode: QuestionType | typeof COUNTRY_GUESS_MODE;
+  gameId: string;
+};
+
+export interface BestGameResult extends SavedGameResult {
+  gamesPlayed: number;
+}
